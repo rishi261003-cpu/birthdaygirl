@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Komal ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&family=Cinzel:wght@700&family=Dancing+Script:wght@600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;color:white;overflow-x:hidden;}
+
+/* Section common */
+section{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+padding:20px;
+transition:1s ease;
+}
+
+/* Glow circles */
+.glow{
+position:absolute;
+border-radius:50%;
+background:radial-gradient(circle,#ffffff55,transparent 70%);
+animation:move 10s infinite alternate ease-in-out;
+z-index:1;
+}
+@keyframes move{to{transform:translate(60px,50px);}}
+
+/* Page 1 – Welcome */
+.page1{background:linear-gradient(135deg,#ff9ecf,#ffd6e8);}
+.page1 .glow:nth-child(1){width:300px;height:300px;top:-100px;left:-100px;}
+.page1 .glow:nth-child(2){width:300px;height:300px;bottom:-100px;right:-100px;animation-delay:3s;}
+.page1 h1{font-family:'Great Vibes',cursive;font-size:42px;color:#b30059;text-shadow:0 0 8px #ff66b3,0 0 15px #ffb3d9;opacity:0;animation:fade 2s forwards;}
+.page1 p{margin-top:15px;font-size:16px;}
+.page1 button{margin-top:30px;padding:10px 25px;border:none;border-radius:30px;background:#b30059;color:white;font-size:14px;cursor:pointer;box-shadow:0 0 10px #ff66b3,0 0 15px #ffb3d9;}
+
+/* Page 2 – Motivation */
+.page2{background:linear-gradient(135deg,#ffd700,#ff9ecf);}
+.page2 .glow:nth-child(1){width:280px;height:280px;top:-100px;left:-100px;}
+.page2 .glow:nth-child(2){width:280px;height:280px;bottom:-100px;right:-100px;animation-delay:3s;}
+.page2 h1{
+  font-family:'Cinzel',serif;
+  font-size:36px;
+  color:#8b0000;
+  text-shadow:0 0 10px #ffd700,0 0 15px #ff69b4;
+  margin-bottom:12px;
+  margin-top:60px; /* heading thoda niche */
+}
+.page2 .message{font-family:'Dancing Script',cursive;font-size:22px;line-height:1.5;color:#6a003a;margin-bottom:20px;text-shadow:0 0 8px #ffb6c1;}
+.page2 .cake{font-size:55px;cursor:pointer;transition:0.3s;}
+.page2 .cake:hover{transform:scale(1.1);}
+.page2 button{margin-top:25px;padding:8px 20px;border:none;border-radius:25px;background:#8b0000;color:white;cursor:pointer;}
+
+/* Page 3 – Royal Finale */
+.page3{
+background:
+radial-gradient(circle at 20% 30%, #3a0a55 0%, transparent 40%),
+radial-gradient(circle at 80% 70%, #1f0033 0%, transparent 40%),
+linear-gradient(135deg,#120018,#1a0026,#0b0012);
+}
+.page3 .glow:nth-child(1){width:400px;height:400px;top:-200px;left:-200px;}
+.page3 .glow:nth-child(2){width:400px;height:400px;bottom:-200px;right:-200px;animation-delay:6s;}
+.page3 h1{font-family:'Playfair Display',serif;font-size:40px;color:#ffb6f5;letter-spacing:1.5px;opacity:0;transform:translateY(-30px);animation:slideDown 2s forwards;}
+.page3 .message{font-family:'Great Vibes',cursive;font-size:30px;margin-top:25px;opacity:0;animation:fadeIn 3s 1.5s forwards;}
+.page3 .message span{display:inline-block;animation:glowPulse 2s infinite alternate;text-shadow:0 0 10px #ff66cc;}
+.page3 .secretBtn{margin-top:25px;font-size:14px;color:#ccc;cursor:pointer;}
+.page3 .hidden{display:none;margin-top:20px;font-size:24px;font-family:'Great Vibes',cursive;color:#ffffff;animation:fadeIn 1.5s forwards;}
+
+/* Sparkle canvas */
+canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+
+/* Animations */
+@keyframes fade{to{opacity:1;transform:translateY(-5px);}}
+@keyframes slideDown{to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{to{opacity:1;}}
+@keyframes glowPulse{from{text-shadow:0 0 10px #ff66cc;}to{text-shadow:0 0 20px #ff99dd;}}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="page1">
+<canvas id="sparkle1"></canvas>
+<div class="glow"></div>
+<div class="glow"></div>
+<h1>Happy Birthday Komal ❤️</h1>
+<p>You make my world softer, brighter, better.</p>
+<button onclick="scrollToSection(1)">Enter Princess World 👑</button>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page2">
+<canvas id="sparkle2"></canvas>
+<div class="glow"></div>
+<div class="glow"></div>
+<h1>My Brave Girl 👑</h1>
+<div class="message">
+No matter how tough the world gets,<br>
+never stop believing in yourself.<br><br>
+You are strong, you are capable,<br>
+and you deserve every success.<br><br>
+I will always support you,<br>
+stand beside you,<br>
+and remind you how powerful you truly are. 💖
+</div>
+<div class="cake" onclick="blowCake()">🎂</div>
+<p id="wish"></p>
+<button onclick="scrollToSection(2)">Final Surprise 💜</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page3">
+<canvas id="sparkle3"></canvas>
+<div class="glow"></div>
+<div class="glow"></div>
+<h1>Forever ❤️</h1>
+<div class="message">
+<span>You are my today,</span><br>
+<span>my tomorrow,</span><br>
+<span>and my always.</span>
+</div>
+<div class="secretBtn" onclick="revealSecret()">Click for something magical ✨</div>
+<div class="hidden" id="secretMsg">
+No matter what life brings…<br>
+I will always choose you.<br><br>
+Always. 💖
+</div>
+</section>
+
+<script>
+// Smooth scroll
+function scrollToSection(i){
+  document.querySelectorAll('section')[i].scrollIntoView({behavior:'smooth'});
+}
+
+// Sparkle particles
+function sparkle(canvasId, count=120){
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  let particles = [];
+  for(let i=0;i<count;i++){
+    particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,speedY:Math.random()*0.5+0.2,alpha:Math.random()*0.8+0.2});
+  }
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.y -= p.speedY;
+      if(p.y <0) p.y = canvas.height;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+sparkle("sparkle1");
+sparkle("sparkle2");
+sparkle("sparkle3");
+
+window.addEventListener('resize',()=>{
+  ["sparkle1","sparkle2","sparkle3"].forEach(id=>{
+    const c = document.getElementById(id);
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+  });
+});
+
+// Cake fireworks
+function blowCake(){
+  const cake = document.querySelector(".cake");
+  cake.innerHTML="🎂✨";
+  document.getElementById("wish").innerHTML="Make a wish, Princess 💫";
+  for(let i=0;i<30;i++){
+    let fw=document.createElement("div");
+    fw.style.position="absolute";
+    fw.style.width="6px";
+    fw.style.height="6px";
+    fw.style.borderRadius="50%";
+    fw.style.background="#ff0066";
+    fw.style.left=Math.random()*100+"vw";
+    fw.style.top=Math.random()*100+"vh";
+    let x=(Math.random()-0.5)*220+"px";
+    let y=(Math.random()-0.5)*220+"px";
+    fw.style.transform=`translate(${x},${y})`;
+    fw.style.transition="all 1.2s ease-out";
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1200);
+  }
+}
+
+// Reveal secret fireworks
+function revealSecret(){
+  const secret = document.getElementById("secretMsg");
+  secret.style.display="block";
+  for(let i=0;i<60;i++){
+    let fw=document.createElement("div");
+    fw.style.position="absolute";
+    fw.style.width="7px";
+    fw.style.height="7px";
+    fw.style.borderRadius="50%";
+    fw.style.background="#ff66cc";
+    fw.style.left=Math.random()*100+"vw";
+    fw.style.top=Math.random()*100+"vh";
+    let x=(Math.random()-0.5)*350+"px";
+    let y=(Math.random()-0.5)*350+"px";
+    fw.style.transform=`translate(${x},${y})`;
+    fw.style.transition="all 1.3s ease-out";
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1300);
+  }
+}
+</script>
+
+</body>
+</html>
